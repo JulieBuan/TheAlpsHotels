@@ -47,7 +47,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.google.gson.Gson
 import ph.edu.comteq.thealpshotels.ui.theme.TheAlpsHotelsTheme
-
+import kotlin.math.round
 
 
 class MainActivity : ComponentActivity() {
@@ -141,7 +141,10 @@ fun Homepage(name: String, modifier: Modifier = Modifier) {
 }
 @Composable
 fun HotelCard(hotel: Hotel){
+    val stars = hotel.hotel_rating
+    val rounded = round(stars).toInt()
     Card(
+
         modifier = Modifier.fillMaxWidth()
             .padding(16.dp, vertical = 4.dp)
     ){
@@ -182,7 +185,7 @@ fun HotelCard(hotel: Hotel){
                     )
                     //stars
                     //TODO: yung star dapat di static kukunin sya sa hotel json
-                  repeat(4){
+                  repeat(rounded){
                       Icon(
                           imageVector = Icons.Filled.Star,
                           contentDescription = "stars",
